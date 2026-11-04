@@ -68,6 +68,7 @@ Visit: <span title="Not Availble">[SpriteEngine Documentation(🛠️Not Availbl
 6. Fixed Diagonal Speed change in Entities
 7. Fixed Automatic Speed updates in Entities
 8. Changed from ```KeyDown``` to ```KeyPress``` (ie. <s>```keydown```</s>)
+9. Fixed ```KeyPress``` to ```preventDefault();```
 
 
 <br>
