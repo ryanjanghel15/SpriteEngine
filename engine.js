@@ -509,23 +509,22 @@ class Entity {
 
     UpdateSprite(Sprite) {
         this.Sprite = Sprite;
-        let Entity = document.getElementsByName(this.Name)[0]
-        Entity.innerHTML = ""
-        Entity.style.borderRadius = "0%"
-        Entity.style.backgroundColor = "";
+        this.Entity.innerHTML = ""
+        this.Entity.style.borderRadius = "0%"
+        this.Entity.style.backgroundColor = "";
         if (typeof this.Sprite === "string") {
             let sprite = document.createElement("img");
             sprite.setAttribute("name",this.Name);
             sprite.setAttribute("src", this.Sprite);
-            Entity.appendChild(sprite);
+            this.Entity.appendChild(sprite);
         }
         else if (typeof this.Sprite === "boolean") {
             if (this.Sprite) {
-                Entity.style.backgroundColor = "red"
+                this.Entity.style.backgroundColor = "red"
             }
             else {
-                Entity.style.backgroundColor = "red"
-                Entity.style.borderRadius = "100%"
+                this.Entity.style.backgroundColor = "red"
+                this.Entity.style.borderRadius = "100%"
             }
         }
         this.UpdateSize(this.Size[0],this.Size[1])
