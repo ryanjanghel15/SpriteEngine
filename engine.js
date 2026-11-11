@@ -142,7 +142,7 @@ class Page {
         let LinkEle = document.createElement("link");
         LinkEle.setAttribute("rel", "icon");
         if (typeof url == "boolean" && url) {
-            LinkEle.setAttribute("href", "Media/TabCover/TabCover-removebg-preview.png");
+            LinkEle.setAttribute("href", "https://cdn.jsdelivr.net/gh/ryanjanghel15/SpriteEngine@main/Media/Sprite/TabCover-removebg-preview.png");
         }
         else {
             LinkEle.setAttribute("href", url);
