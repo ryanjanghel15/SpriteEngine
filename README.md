@@ -63,13 +63,15 @@ Visit: <span title="Not Availble">[SpriteEngine Documentation(🛠️Not Availbl
     1. ```UpdateSprite```
     2. ```UpdateSize```
     3. ```UpdatePosition```
-    4. ```UpdatePosition```
     5. ```UpdateCoordinates```
 6. Fixed Diagonal Speed change in Entities
 7. Fixed Automatic Speed updates in Entities
 8. Changed from ```KeyDown``` to ```KeyPress``` (ie. <s>```keydown```</s>)
 9. Fixed ```KeyPress``` to ```preventDefault();```
 
+<span style="background: #ff000084;">=== Update!! *Version α-2.3* ===</span>
+
+1. Implemented ```ThreeDimentionalRender``` in <span style="color:yellow;"><u>```Geomentary```</u></span>
 
 <br>
 <p align="right" >Developed By @ryanjanghel15</p>

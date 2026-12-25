@@ -1,0 +1,13 @@
+{
+    "NameOfMap":"Sample1",
+    "XtoYratio": [6 , 4],
+    "plotColor":{
+        "0":"aquamarine"
+    },
+    "plot":[0,0,0,0,0,0,
+            0,0,0,0,0,0,
+            0,0,0,0,0,0,
+            0,0,0,0,0,0],
+    "stageDimentions" : ["600px" ,"400px"],
+    "Style":"margin: 100px 50px"
+}

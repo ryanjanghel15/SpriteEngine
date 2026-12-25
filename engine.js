@@ -53,37 +53,37 @@ function RetainControl() {
 addEventListener("keydown", (e) => {
     e.preventDefault();
     keyPress = e.key
-    if(e.key)
-    switch (e.key) {
-        case "`":
-            debugMenuShow = !debugMenuShow;
-            DebugMenu.Show();
-            break;
-        case "Control":
-            document.querySelectorAll(".DebugInicator").forEach((e) => {
-                if (e.classList.contains("VisablityElement")) return;
-                e.style.opacity = 0;
-            })
-            break;
-        case "Insert":
-            document.querySelectorAll(".tileDataIndicator").forEach((Ele) => {
-                Ele.style.opacity = 0;
-            })
-            document.querySelectorAll(".DebugEle").forEach((Ele) => {
-                Ele.style.opacity = 0;
-            })
-            document.querySelectorAll(".collisionBox").forEach((box) => {
-                box.style.opacity = 0;
-            })
-            document.querySelectorAll(".StageLable").forEach((ele) => {
-                ele.style.opacity = 0;
-            })
-            document.querySelectorAll(".Point").forEach((e) => { e.style.backgroundColor = "black" })
-            break;
-    }
+    if (e.key)
+        switch (e.key) {
+            case "`":
+                debugMenuShow = !debugMenuShow;
+                DebugMenu.Show();
+                break;
+            case "Control":
+                document.querySelectorAll(".DebugInicator").forEach((e) => {
+                    if (e.classList.contains("VisablityElement")) return;
+                    e.style.opacity = 0;
+                })
+                break;
+            case "Insert":
+                document.querySelectorAll(".tileDataIndicator").forEach((Ele) => {
+                    Ele.style.opacity = 0;
+                })
+                document.querySelectorAll(".DebugEle").forEach((Ele) => {
+                    Ele.style.opacity = 0;
+                })
+                document.querySelectorAll(".collisionBox").forEach((box) => {
+                    box.style.opacity = 0;
+                })
+                document.querySelectorAll(".StageLable").forEach((ele) => {
+                    ele.style.opacity = 0;
+                })
+                document.querySelectorAll(".Point").forEach((e) => { e.style.backgroundColor = "black" })
+                break;
+        }
 
 });
-document.addEventListener("keyup",(e)=>{keyPress = "";e.preventDefault();})
+document.addEventListener("keyup", (e) => { keyPress = ""; e.preventDefault(); })
 window.addEventListener("keydown", (e) => {
     e.preventDefault();
     if (!controlKeys.includes(e.key)) {
@@ -428,6 +428,143 @@ class Geometry {
 
         }
     }
+    static ThreeDimentionRender = class ThreeDimentionRender {
+        static Stucture = class Stucture {
+            constructor(stage, [X, Y], pres) {
+                this.Origin = [X, Y]
+                this.Element = document.createElement("div");
+                this.Stage = stage
+                this.Transform = {
+                    translate: {
+                        X: 0,
+                        Y: 0,
+                        Z: 0
+                    },
+
+                    rotate: {
+                        X: 0,
+                        Y: 0,
+                        Z: 0
+                    },
+
+                    scale: {
+                        X: 1,
+                        Y: 1,
+                        Z: 1
+                    }
+                }
+                //
+                Engine.SetEngineLoop(() => {
+                    this.Element.style.transform = `translate3d(
+                                                    ${this.Transform.translate.X}px,
+                                                    ${this.Transform.translate.Y}px,
+                                                    ${this.Transform.translate.Z}px
+                                                                                    )
+
+                                                    rotateX(${this.Transform.rotate.X}deg)
+                                                    rotateY(${this.Transform.rotate.Y}deg)
+                                                    rotateZ(${this.Transform.rotate.Z}deg)
+
+                                                    scale3d(
+                                                        ${this.Transform.scale.X},
+                                                        ${this.Transform.scale.Y},
+                                                        ${this.Transform.scale.Z}
+                                                    )`;
+                });
+
+                this.Element.style.perspective = `${pres}px`;
+                this.Element.style.transformStyle = "preserve-3d";
+                this.Element.style.position = "absolute";
+                this.Element.style.top = `${X}px`;
+                this.Element.style.left = `${Y}px`;
+                this.Element.style.height = "fit-content"
+                this.Element.style.width = "fit-content"
+                this.Stage.EntityLayer.appendChild(this.Element);
+
+            }
+            UpdateSize() {
+                let maxX = 0;
+                let maxY = 0;
+
+                [...this.Element.children].forEach(child => {
+                    maxX = Math.max(maxX, child.offsetLeft + child.offsetWidth);
+                    maxY = Math.max(maxY, child.offsetTop + child.offsetHeight);
+                });
+
+                this.Element.style.width = `${maxX}px`;
+                this.Element.style.height = `${maxY}px`;
+            }
+        }
+        static Plane = class Plane {
+            constructor(stuc, [height, width], defalult) {
+                this.BelongingStucture = stuc;
+                this.Element = document.createElement('div');
+                this.Style;
+                this.Transform = {
+                    translate: {
+                        X: 0,
+                        Y: 0,
+                        Z: 0
+                    },
+
+                    rotate: {
+                        X: 0,
+                        Y: 0,
+                        Z: 0
+                    },
+
+                    scale: {
+                        X: 1,
+                        Y: 1,
+                        Z: 1
+                    }
+                }
+                //
+                Engine.SetEngineLoop(() => {
+                    this.Element.style.transform = `translate3d(
+                                                    ${this.Transform.translate.X}px,
+                                                    ${this.Transform.translate.Y}px,
+                                                    ${this.Transform.translate.Z}px
+                                                                                    )
+
+                                                    rotateX(${this.Transform.rotate.X}deg)
+                                                    rotateY(${this.Transform.rotate.Y}deg)
+                                                    rotateZ(${this.Transform.rotate.Z}deg)
+
+                                                    scale3d(
+                                                        ${this.Transform.scale.X},
+                                                        ${this.Transform.scale.Y},
+                                                        ${this.Transform.scale.Z}
+                                                    )`;
+                    if (typeof this.Style === "string") {
+                        this.Element.style.cssText += this.Style;
+                    }
+                });
+
+                this.Element.style.position = "absolute";
+                this.Element.style.width = `${height}px`;
+                this.Element.style.height = `${width}px`;
+                if (defalult) {
+                    this.Element.style.backgroundColor = "#0000003d";
+                    this.Element.style.borderColor = "#000000";
+                    this.Element.style.borderWidth = "1px";
+                    this.Element.style.borderStyle = "solid";
+                }
+
+
+
+                this.BelongingStucture.Element.appendChild(this.Element);
+                this.BelongingStucture.UpdateSize();
+
+
+
+            }
+
+        }
+
+    }
+
+
     static DistanceOfEle() { }
 }
 class Entity {
@@ -461,8 +598,8 @@ class Entity {
         this.MoveBtns = {
             Up: "w",
             Down: "s",
-            Left:"a",
-            Right:"d",
+            Left: "a",
+            Right: "d",
         }
         this.moveList = {
             Up: true,
@@ -514,7 +651,7 @@ class Entity {
         this.Entity.style.backgroundColor = "";
         if (typeof this.Sprite === "string") {
             let sprite = document.createElement("img");
-            sprite.setAttribute("name",this.Name);
+            sprite.setAttribute("name", this.Name);
             sprite.setAttribute("src", this.Sprite);
             this.Entity.appendChild(sprite);
         }
@@ -527,9 +664,9 @@ class Entity {
                 this.Entity.style.borderRadius = "100%"
             }
         }
-        this.UpdateSize(this.Size[0],this.Size[1])
+        this.UpdateSize(this.Size[0], this.Size[1])
     }
-    UpdateSize(Width,Height){
+    UpdateSize(Width, Height) {
         if (typeof this.Sprite === "string") {
             let sprite = document.querySelector(`img[name='${this.Name}']`);
             sprite.style.width = Width;
@@ -537,13 +674,13 @@ class Entity {
         }
         this.Entity.style.width = Width;
         this.Entity.style.height = Height;
-        this.Size=[Width,Height]
+        this.Size = [Width, Height]
         console.log(this.Size)
     }
     UpdatePosition(Xfunc, Yfunc) {
         this.Entity.style.left = `${Xfunc()}px`;
         this.Entity.style.top = `${Yfunc()}px`;
-        this.X =`${Xfunc()}px`;
+        this.X = `${Xfunc()}px`;
         this.Y = `${Yfunc()}px`
 
     }
@@ -564,7 +701,7 @@ class Entity {
                 if (controlKeys.length > 1) {
                     playerSpeed = speed / Math.sqrt(2)
                 }
-                else{
+                else {
                     playerSpeed = this.speed
                 }
                 if (controlKeys.includes(this.MoveBtns.Up) && playerY >= playerSpeed && !controlKeys.includes(this.MoveBtns.Down) && this.moveList.Up && this.Move.Up) {
@@ -1027,7 +1164,7 @@ export const Engine = {
     get keyPress() {
         return keyPress;
     },
-    get controlKeys(){
+    get controlKeys() {
         return controlKeys;
     },
     set AllotDeveloperTools(value) {
