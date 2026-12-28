@@ -1,5 +1,4 @@
 import { Engine } from './engine.js';
-Engine.ExperimentalPrtection = false;
 Engine.AllotDeveloperTools = true;
 Engine.debugMenuShow = false;
 const stage1 = new Engine.Stage(
@@ -59,6 +58,7 @@ player.AddCollisionBehavior(`.Tile[data-type = "1"]`);
 enemy.Entity.classList.add("Enemy");
 player.AddCollisionBehavior(`.Enemy`);
 
+Engine.DebugMenu.AddDebugIndicator("Display Warn", () => { return Engine.DisplayedWarn() });
 Engine.DebugMenu.AddDebugIndicator("KeyPress", () => { return Engine.keyPress });
 Engine.DebugMenu.AddDebugIndicator("Player Speed", () => { return player.speed });
 Engine.DebugMenu.AddDebugIndicator("Player Cords", () => { return `${player.X},${player.Y}` });;
@@ -80,16 +80,11 @@ enemy.MoveBtns.Up = "ArrowUp"
 enemy.MoveBtns.Down = "ArrowDown"
 enemy.MoveBtns.Left = "ArrowLeft"
 enemy.MoveBtns.Right = "ArrowRight"
-/*
-player.Friction = -0.01;
-player.AddForce(1,1);
-*/
+
 Engine.SetEngineLoop(() => {
     console.log(Engine.keyPress);
     if (Engine.keyPress == "p") {
-        player.UpdateSprite("Media/Sprite/TabCover-removebg-preview.png")
-        player.UpdateSize("50px", "50px")
-        player.UpdatePosition(100,200);
+        player.AddForce(100,100);
     }
 
     else {

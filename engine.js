@@ -1292,7 +1292,6 @@ class Entity {
 }
 SetEngineLoop(() => {
     if (!Engine.ExperimentalPrtection || DisplayedWarn) { return; }
-
     Entity.EntityList.forEach((Entities) => {
         if (
             Math.abs(Entities.Xforce) >= 90 ||
@@ -1304,6 +1303,8 @@ SetEngineLoop(() => {
         }
 
     });
+    console.log(DisplayedWarn)
+    
 });
 
 //Pointer Data Inidcator//...?
@@ -1366,9 +1367,11 @@ export const Engine = {
     set AllotDeveloperTools(value) {
         AllotDeveloperTools = value;
     },
-    DisplayedWarn
+    get DisplayedWarn() {
+        return DisplayedWarn;
+    }
 
-    
+
 }
 EngineLoop();
 DebugMenu.AddDebugIndicator("Debug Menu", () => { return "enabled" }, true)
