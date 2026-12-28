@@ -54,10 +54,13 @@ enemy.AddCollisionBehavior(`.Entity[name='Entity1']`)
 player.AddCollisionDetection();
 player.AddCollisionBehavior(`.Tile[data-type = "1"]`);
 
+
+
 enemy.Entity.classList.add("Enemy");
 player.AddCollisionBehavior(`.Enemy`);
 
 Engine.DebugMenu.AddDebugIndicator("KeyPress", () => { return Engine.keyPress });
+Engine.DebugMenu.AddDebugIndicator("Player Speed", () => { return player.speed });
 Engine.DebugMenu.AddDebugIndicator("Player Cords", () => { return `${player.X},${player.Y}` });;
 Engine.DebugMenu.AddDebugIndicator("Distance", () => { return PlayerLine.length });
 Engine.DebugMenu.AddDebugIndicator("Collide Top", () => { return player.moveList.Up });
@@ -86,6 +89,7 @@ Engine.SetEngineLoop(() => {
     if (Engine.keyPress == "p") {
         player.UpdateSprite("Media/Sprite/TabCover-removebg-preview.png")
         player.UpdateSize("50px", "50px")
+        player.UpdatePosition(100,200);
     }
 
     else {
@@ -156,16 +160,116 @@ const FaceWidth = 2 * Radius * Math.tan(
 for (let i = 0; i < Faces; i++) {
     const Face = new Engine.Geometry.ThreeDimentionRender.Plane(
         Cylinder,
-        [Height, FaceWidth],
-        true
+        [Height, FaceWidth]
     );
 
     Face.Transform.rotate.Y = i * Angle;
     Face.Transform.translate.Z = Radius;
-    Face.Style = "border:none; background-color:red;opacity:1"
+    Face.Style = "border-bottom: 1px solid black;border-top: 1px solid black; background-color:red;opacity:1"
 }
      
 
 Engine.SetEngineLoop(()=>{
     Cylinder.Transform.rotate.X= Cylinder.Transform.rotate.X  + 1
 })
+
+// Top circular face
+const TopFace = new Engine.Geometry.ThreeDimentionRender.Plane(
+    Cylinder,
+    [Radius * 2-1, Radius * 2-1],
+    true
+);
+TopFace.Transform.translate.X = -Radius;
+
+TopFace.Transform.translate.Y = -Radius;
+
+TopFace.Transform.rotate.X = 90;
+
+TopFace.Style = `
+    border-radius: 50%;
+    background-color: red;
+    border: black 1px solid;
+
+`;
+
+
+// Bottom circular face
+const BottomFace = new Engine.Geometry.ThreeDimentionRender.Plane(
+    Cylinder,
+    [Radius * 2-1, Radius * 2-1],
+    true
+);
+
+BottomFace.Transform.translate.Y = Height - Radius;
+BottomFace.Transform.translate.X = -Radius;
+
+BottomFace.Transform.rotate.X = 90;
+
+BottomFace.Style = `
+    border-radius: 50%;
+    background-color: red;
+    border: black 1px solid;
+`;
+
+const Cone = new Engine.Geometry.ThreeDimentionRender.Stucture(
+    stage2,
+    [300, 500],
+    1000
+);
+
+const Radius2 = 50;
+const Height2 = 150;
+const Faces2 = 40;
+
+const Angle2 = 360 / Faces2;
+
+// Slant height of the cone
+const SlantHeight = Math.sqrt(
+    Height2 ** 2 + Radius2 ** 2
+)
+
+// Angle required to tilt each triangular face
+const TiltAngle = Math.atan(Radius2 / Height2) * 180 / Math.PI;
+
+// Width of each triangular face at the base
+const FaceWidth2 = 2 * Radius2 * Math.tan(
+    Math.PI / Faces2
+);
+
+for (let i = 0; i < Faces2; i++) {
+
+    const Face = new Engine.Geometry.ThreeDimentionRender.Plane(
+        Cone,
+        [SlantHeight, FaceWidth2],
+        false
+    );
+
+    // Rotate around the cone
+    Face.Transform.rotate.Y = i * Angle2;
+
+    // Tilt the face so its apex reaches the centre
+    Face.Transform.rotate.X = TiltAngle;
+
+    // Position the face halfway along its radial depth
+    Face.Transform.translate.Z = Radius2 / 2;
+
+    Face.Style = `
+        background-color: red;
+        clip-path: polygon(0 100%, 40% 0%, 100% 100%);
+        border-bottom: 1px solid black;
+    `;
+}
+const ConeSlide = new Engine.Geometry.ThreeDimentionRender.Plane(
+        Cone,
+        [Radius2*2, Radius2*2],
+        false
+    );
+ConeSlide.Transform.translate.X = -Radius2 +Radius2*0.08;
+ConeSlide.Transform.translate.Y = -Radius2-Radius2*0.08;
+ConeSlide.Transform.translate.Y += Height2 - 0;
+ConeSlide.Transform.rotate.X = 90;
+ConeSlide.Style = `
+                    border-radius : 100%;
+                    background-color: red;
+                    border-bottom: 1px solid black;`
+Cone.Transform.rotate.X = 23;
